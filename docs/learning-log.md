@@ -17,3 +17,21 @@
 - Map header fields to raw bytes
 - Figure out what the Type and Protocol fields do 
 - Record traffic with tcpdump
+
+
+## 2026-12-11
+
+**Today's Goal:** Figure out what the Ethernet Type and IPv4 fields do
+
+**Did:**
+- I noticed all frames with broadcast destinations used ARP (0x0806)
+    - This information will likely be useful when parsing frames.
+    - The use for ARP with broadcast destinations is likely due to ARPs ability to map IP addresses to MAC addresses locally.
+
+**Learned:**
+- Ethernet types
+- Fields in IPv4 packets and their meanings
+
+**What's next:**
+- Map header fields to raw bites
+- Record traffic with tcpdump

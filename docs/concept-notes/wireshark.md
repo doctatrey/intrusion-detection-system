@@ -15,3 +15,28 @@ UDP, and so on.
 (the decoded layers as a tree), and bytes (the raw hex). 
 
 Wireshark writes a .pcap or .pcapng file when you save a capture.
+
+## Ethernet Types
+IPv4: 0x0800
+ARP: 0x0806
+IPv6: 0x86dd
+802.1Q VLAN Tagging: 0x8100
+IPX: 0x8137 
+EAPOL: (802.1X authentication): 0x888e
+LLPD (Link Layer Discovery Protocol): 0x88cc
+
+## IPv4 Fields
+-Version (ip.version): Always 4 for IPv4
+-Length (ip.len): Full size of the IPv4 packet (header + payload)
+-Header Length (ip.hdr_len): Header size in bytes
+-Flags (ip.flags): Controls bits for fragmentation 
+-TTL (ip.ttl): Hop limited decremented by each router so looping packets get dropped
+    - Linux/MacOS (64), Windows (128), Etc. (225)
+-Fragment Offset (ip.frag_offset): Position of a fragment relative to the start of the original
+payload. Non-zero values indicate a fragment after the first
+-Identification (ip.id): Groups fragments belonging to the same original datagram
+-Protocol (ip.proto): Identifies the next layer protocol inside the payload
+    - 1 (ICMP), 6 (TCP), 17 (UDP), 50 (ESP)
+-Header Checksum (ip.checksum): Verifies header integrity
+-Source and Destination Address (ip.src, ip.dst, ip.addr): 32-bit addresses of the sender and receiver
+
