@@ -35,3 +35,21 @@
 **What's next:**
 - Map header fields to raw bites
 - Record traffic with tcpdump
+
+
+## 2026-12-12
+
+**Today's Goal:** Map header fields to raw bites
+
+**Did:**
+- Created a new md file "mapping-bites.md"
+- Mapped packet headers to raw bytes successfully for future reference when parsing packets
+
+**Learned:**
+- Header fields
+- Which fields share bytes
+- How to read packet flags (0x10 in the flags means only ACK is set)
+- TCP does not start at a fixed byte, it starts at 14 + (IHL * 4)
+
+**What's next:** 
+- Record traffic with tcpdump
