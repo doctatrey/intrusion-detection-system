@@ -33,16 +33,16 @@
 - Fields in IPv4 packets and their meanings
 
 **What's next:**
-- Map header fields to raw bites
+- Map header fields to raw bytes
 - Record traffic with tcpdump
 
 
 ## 2026-12-12
 
-**Today's Goal:** Map header fields to raw bites
+**Today's Goal:** Map header fields to raw bytes
 
 **Did:**
-- Created a new md file "mapping-bites.md"
+- Created a new md file "mapping-bytes.md"
 - Mapped packet headers to raw bytes successfully for future reference when parsing packets
 
 **Learned:**
@@ -53,3 +53,23 @@
 
 **What's next:** 
 - Record traffic with tcpdump
+
+
+## 2026-12-13
+
+**Today's Goal:** Map pcap file header, record traffic with tcpdump
+
+**Did:** 
+- Recorded traffic locally, created a pcap file, and mapped global pcap headers to raw bytes.
+
+**Learned:**
+- Learned the pcap file structure: a 24-byte global header, then a 16-byte record header before every packet.
+- I learned the fields of pcap headers and their purposes (Magic Number, Major/Minor Version, SnapLen, LinkType).
+- I learned that Mac's byte order is little-endian.
+- I learned the difference between little-endian and big-endian and how it actually applies in traffic. For example, a single pcap file mixes byte orders: pcap headers use the writing machine's order (little-endian on my Mac, detected from the magic number), while packet bytes are always big-endian
+
+**Mistakes:**
+- Flipped 00 00 08 00 incorrectly at first. You have to reverse the whole byte sequence, not the values within the bytes. 
+
+**What's next:**
+- Map 16-byte record header
