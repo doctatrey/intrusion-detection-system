@@ -73,3 +73,27 @@
 
 **What's next:**
 - Map 16-byte record header
+
+
+## 2026-12-21
+
+**Today's Goal:** Create (or start creating) global header parser.
+
+**Did:**
+- Wrote the first code of the project: a parser for the pcap global header.
+- Added a command-line argument for the file path.
+- Tested the success case and failure cases.
+
+**Learned:**
+- How struct format strings work: the byte-order character comes first, and each letter has a fixed size (H = 2 bytes, I = 4 bytes).
+- The key idea for this: compare magic numbers as raw bytes before you know the byte order, then build the format string from what that tells you.
+- sys.argv and exit codes (0 meaning success, anything else is an error)
+
+**Mistakes:**
+- Wrote open("file") instead of open(file), which passes a literal string rather than a variable
+- Hard-coded a relative path, which breaks depending on where you run the script
+
+**What's Next:**
+- Map the 16-byte record header
+- Turn the parser into a function that returns values
+- Loop through the packets and print each one's timestamp and length
