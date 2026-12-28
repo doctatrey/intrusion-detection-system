@@ -1,3 +1,4 @@
+# pcap header
 **Format:**
 Left column: The offset of the first byte in the row, in hex. For example, 00000010 is byte 16 and 00000020 is byte 32. 
 
@@ -52,3 +53,33 @@ An unsigned integer that contains the link-layer type of packets in the file and
 Offset: 20 bytes
 Length: 4 bytes
 Example: 00 00 00 00 (0 in decimal, matches tcpdump's link-type NULL)
+
+# pcap record header
+The first record header starts at byte 24 of the file.
+
+**Seconds Value**
+Represents the number of seconds that have elapsed since 1970-01-01
+Offset: 0 bytes
+Length: 4 bytes
+Example: fd 71 1f 6b (Decimal value is 1,797,222,909 => giving almost 57 years, or exactly 2026-12-14 04:35:09 UTC)
+
+**Microsecond or Nanosecond Value**
+Represents the number of microseconds or nanoseconds that have elapsed since that seconds. The Magic Number field indicates whether the values of the Timestamp units are in nanoseconds or microseconds.
+Offset: 4 bytes
+Length: 4 bytes
+Example: d7 8f 02 00 (Decimal value is 167,895, giving 0.167895 seconds)
+
+**Captured Packet Length**
+An unsigned integer that indicates the number of octets captured from the packet.
+Offset: 8 bytes
+Length: 4 bytes
+Example: 37 01 00 00 (Decimal value is 311, giving 311 bytes saved in the file for this packet)
+
+**Original Packet Length**
+An unsigned integer that indicates the number of octets of packet data that would have been provided had the packet not been truncated to the snapshot length for the interface or to a length limit imposed by the capture mechanism.
+Offset: 12 bytes
+Length: 4 bytes
+Example: 37 01 00 00 (Decimal value is 311, giving 311 bytes on the wire)
+
+# Loop Logic
+Read 16 bytes -> Take captured length -> Skip that many bytes -> Repeat

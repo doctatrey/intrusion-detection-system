@@ -97,3 +97,26 @@
 - Map the 16-byte record header
 - Turn the parser into a function that returns values
 - Loop through the packets and print each one's timestamp and length
+
+## 2026-12-28
+
+**Todays Goals:** 
+- Map 16-byte record header
+- Turn parser into a function
+
+**Did**:
+- Mapped the 16-byte record header using real bytes from an example capture, and verified it with the timestamp decodes to the exact minute I ran tcpdump, and 40+31351 lands on packet 2's record header.
+- Refactored the global parser into read_global_header(f), which returns a frozen GlobalHeader dataclass
+- Ran 5 manual tests including failure tests
+
+**Learned:** 
+- How to walk through a pcap file: read 16 bytes, take capture length, skip that many bytes, repeat.
+- Captured length = original length means the packet was not truncated.
+- Why read_global_header takes an open file instead of a path (the loop keeps reading where it stopped and tests can pass in fake bytes).
+
+**Mistakes:**
+- A missing file crashed with a traceback, because open() raises OSError, not ValueError. Fixed by catching both.
+
+**What's next:**
+- Automated tests with pytest and BytesIO
+- The record-header loop
