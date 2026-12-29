@@ -81,5 +81,5 @@ Offset: 12 bytes
 Length: 4 bytes
 Example: 37 01 00 00 (Decimal value is 311, giving 311 bytes on the wire)
 
-# Loop Logic
+## Loop Logic
 Read 16 bytes -> Take captured length -> Skip that many bytes -> Repeat

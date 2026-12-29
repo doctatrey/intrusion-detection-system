@@ -104,7 +104,7 @@
 - Map 16-byte record header
 - Turn parser into a function
 
-**Did**:
+**Did:**:
 - Mapped the 16-byte record header using real bytes from an example capture, and verified it with the timestamp decodes to the exact minute I ran tcpdump, and 40+31351 lands on packet 2's record header.
 - Refactored the global parser into read_global_header(f), which returns a frozen GlobalHeader dataclass
 - Ran 5 manual tests including failure tests
@@ -120,3 +120,27 @@
 **What's next:**
 - Automated tests with pytest and BytesIO
 - The record-header loop
+
+## 2026-12-29
+
+**Todays goals:**
+- Automated tests with pytest and BytesIO
+
+**Did:**
+- Set up pytest: tests/test_pcap_reader/py and an empty ids/__init__.py, and running python from repo root
+- Wrote 10 tests covering both byte orders, both timestamp resolutions, pcapng, garbage input, and four lengths of truncated input
+- Broke the parser on purpose (pcapng typo) and confirmed a test caught it
+
+**Learned:**
+- What a test is: arrange -> act -> assert, and why automated tests catch regressions that manual testing misses
+- io.BytesIO makes bytes behave like a file, so tests don't need real captures
+- struct.pack builds test input. Packing the magic number as an integer with the chosen byte order produces the correct byte sequence automatically
+- @pytest.mark.parametrize runs one test with several inputs
+- pytest.raises(..., match=...) checks the error message, and only needs to match part of it
+
+**Mistakes:**
+- Real dataclass fields like a dict (header["endian"]) instead of header.endian
+- The tests expected error messages that didn't match the real ones. A failing test can mean the test itself is wrong.
+
+**What's next:**
+- The record header loop
